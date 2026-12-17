@@ -330,7 +330,7 @@ button{ font-family:inherit; }
 .b-link .go{ width:36px; height:36px; flex-shrink:0; display:grid; place-items:center; border-radius:50%; color:#0b0c0e; background:var(--metal); }
 .b-link .go svg{ width:16px; height:16px; }
 .b-sch h3{ margin-bottom:12px; }
-.b-side{ display:grid; gap:14px; }
+.b-side{ display:grid; gap:14px; grid-row:span 2; }
 .ov-days{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
 .ov-days li{ position:relative; display:flex; flex-direction:column; gap:4px; padding:12px 14px; border-radius:12px; background:rgba(0,0,0,.35); border:1px solid var(--line); }
 .ov-days .d{ font-size:14px; font-weight:700; }
@@ -646,7 +646,7 @@ button{ font-family:inherit; }
   .stat b{ text-align:center; } .stat span{ text-align:center; } .stat::before{ right:50%; translate:50% 0; }
   .hero-coords{ display:none; }
   .bento{ grid-template-columns:1fr; }
-  .b-rep{ grid-row:auto; }
+  .b-rep, .b-side{ grid-row:auto; }
   #report-editor-modal .modal-title{ padding-left:0; padding-top:40px; }
   .re-en .modal-title{ padding-left:0 !important; }
 }
@@ -733,23 +733,6 @@ button{ font-family:inherit; }
 
   <div class="wrap board-grid">
     <div class="board-main">
-      <section class="att" id="att-card" data-state="load" aria-live="polite">
-        <div class="att-ic" aria-hidden="true">
-          <svg class="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2.5"/></svg>
-          <svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
-        </div>
-        <div class="att-body">
-          <div class="att-head"><span class="att-pill"><i></i><b id="att-pill">جاري التحميل</b></span><span class="att-count" id="att-count"></span></div>
-          <h3 class="att-title" id="att-title">التحضير</h3>
-          <p class="att-sub" id="att-sub"></p>
-          <div class="att-pick" id="att-pick">
-            <input class="att-q" id="att-q" type="search" placeholder="دوّر على اسم الكراكتر…" autocomplete="off" aria-label="بحث عن اسم الكراكتر">
-            <div class="att-list" id="att-list" role="listbox" aria-label="أسماء الكراكترات"></div>
-            <button class="att-btn" id="att-btn" type="button" disabled>حضّرني</button>
-          </div>
-          <p class="att-msg" id="att-msg" role="status"></p>
-        </div>
-      </section>
       <div class="sec-head">
         <h2>الترتيب</h2><em>RANKING</em><span class="line"></span>
         <div class="seg" role="tablist" id="period-seg">
@@ -769,16 +752,28 @@ button{ font-family:inherit; }
     </div>
 
     <aside class="board-side">
+      <section class="att" id="att-card" data-state="load" aria-live="polite">
+        <div class="side-head"><span class="side-dot"></span><h4>التحضير</h4><em>ATTENDANCE</em></div>
+        <div class="att-ic" aria-hidden="true">
+          <svg class="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2.5"/></svg>
+          <svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
+        </div>
+        <div class="att-body">
+          <div class="att-head"><span class="att-pill"><i></i><b id="att-pill">جاري التحميل</b></span><span class="att-count" id="att-count"></span></div>
+          <h3 class="att-title" id="att-title">التحضير</h3>
+          <p class="att-sub" id="att-sub"></p>
+          <div class="att-pick" id="att-pick">
+            <input class="att-q" id="att-q" type="search" placeholder="دوّر على اسم الكراكتر…" autocomplete="off" aria-label="بحث عن اسم الكراكتر">
+            <div class="att-list" id="att-list" role="listbox" aria-label="أسماء الكراكترات"></div>
+            <button class="att-btn" id="att-btn" type="button" disabled>حضّرني</button>
+          </div>
+          <p class="att-msg" id="att-msg" role="status"></p>
+        </div>
+      </section>
       <div class="side-panel">
         <div class="side-head"><span class="side-dot warn"></span><h4>التصفير القادم</h4><em>RESET</em></div>
         <div class="side-count" id="side-reset">--:--:--</div>
         <small class="side-note">كل جمعة 3:00 صباحاً</small>
-      </div>
-      <div class="side-panel" id="side-deploy-panel">
-        <div class="side-head"><span class="side-dot"></span><h4>الاستخراج القادم</h4><em>DEPLOY</em></div>
-        <div class="side-next" id="side-deploy">—</div>
-        <div class="side-count side-deploy-count" id="side-deploy-count"></div>
-        <small class="side-note" id="side-deploy-in"></small>
       </div>
     </aside>
   </div>
@@ -826,19 +821,6 @@ button{ font-family:inherit; }
           <button class="btn primary" type="button" id="btn-report-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>إنشاء تقرير</button>
           <button class="btn" type="button" id="btn-reports-system">عرض النظام</button>
         </div>
-      </article>
-
-      <article class="card b-sch">
-        <div class="card-top">
-          <h3>موعد استخراج الفرقة</h3>
-          <span class="badge-ok"><i></i>موعد مؤكّد</span>
-        </div>
-        <!-- عدّل المواعيد هنا: data-dow رقم اليوم (0 الأحد، 1 الاثنين ... 6 السبت) و data-h الساعة بنظام 24 -->
-        <ul class="ov-days" id="ov-days">
-          <li data-dow="1" data-h="15"><span class="d">الاثنين</span><span class="t">3:00 <small>مساء</small></span></li>
-          <li data-dow="3" data-h="15"><span class="d">الأربعاء</span><span class="t">3:00 <small>مساء</small></span></li>
-          <li data-dow="5" data-h="15"><span class="d">الجمعة</span><span class="t">3:00 <small>مساء</small></span></li>
-        </ul>
       </article>
 
       <div class="b-side">
@@ -947,7 +929,6 @@ button{ font-family:inherit; }
     <button type="button">توب الساعات</button>
     <button type="button">توب النقاط</button>
     <button type="button">التحديات</button>
-    <button type="button">مواعيد الاستخراج</button>
     <button type="button">متى التصفير؟</button>
     <button type="button">كيف أرفع تقرير؟</button>
   </div>
@@ -1759,7 +1740,6 @@ function buildSquadContext(){
   L.push('\n# القوانين');
   d.rules.forEach(r => L.push(`- [${r.category}] ${r.title}: ${r.desc}`));
   L.push('\n# نظام السكواد'); d.system.forEach(s => L.push('- ' + s));
-  L.push('\n# مواعيد استخراج الفرقة: ' + deployScheduleText());
   L.push('\n# هرم القيادة (من الأعلى)');
   HIERARCHY_ORDER.forEach((tier,i) => L.push(`المستوى ${i+1}: ${tier.join('، ')}`));
   return L.join('\n').slice(0, 30000);
@@ -1805,12 +1785,6 @@ function answerLocal(q){
     if(!d.challenges.length) return 'انتهى التحدي.';
     return d.challenges.map(c => `• ${c.title}\n${c.desc}\nالتقدم: ${c.target}%${c.points ? ` | المكافأة: ${c.points} نقطة` : ''}${c.remaining ? `\nالمتبقي: ${c.remaining}` : ''}`).join('\n\n');
   }
-  if(has('استخراج','موعد','مواعيد','متي')){
-    const auth = [...document.querySelectorAll('#system-rules .timeline-card')].pop();
-    const days = [...document.querySelectorAll('#ov-days li')].map(li => `• ${li.querySelector('.d').textContent} ${li.querySelector('.t').textContent.replace(/\s+/g,' ').trim()}${li.classList.contains('next') ? ' ← القادم' : ''}`);
-    const nx = nextDeploy();
-    return 'مواعيد استخراج الفرقة:\n' + days.join('\n') + (nx ? '\n\nالقادم: ' + nx.label + ' (' + nx.inText + ')' : '') + (auth ? '\nالمصرّح لهم بالاستخراج: ' + auth.querySelector('p').textContent : '');
-  }
   if(has('تقرير','تقارير','بلاغ')){
     return 'من صفحة القوانين ← كرت نظام التقارير ← (إنشاء تقرير).\nتعبي اسمك والعنوان ونوع التقرير والتفاصيل (أو ترفق رابط).\nالتقارير العامة توصل لروم المسؤولين، والمخالفات والشكاوى توصل للروم الخاص.';
   }
@@ -1828,7 +1802,7 @@ function answerLocal(q){
   if(sys.length) return sys.slice(0,3).map(s => '• ' + s).join('\n');
   if(has('قانون','قوانين','نظام')) return 'أقسام القوانين: ' + [...new Set(d.rules.map(r=>r.category))].join('، ') + '\nاكتب كلمة من القانون اللي تبيه وأطلعه لك.';
 
-  return 'ما لقيت شي يطابق سؤالك. جرّب: اسم عضو، الساعات، النقاط، التحديات، الاستخراج، التصفير، أو كلمة من قانون.';
+  return 'ما لقيت شي يطابق سؤالك. جرّب: اسم عضو، الساعات، النقاط، التحديات، التصفير، أو كلمة من قانون.';
 }
 
 
@@ -2587,6 +2561,14 @@ function deployScheduleText(){
 .att[data-state="closed"] .att-title{color:var(--tx-2)}
 @keyframes attp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
 @media (max-width:560px){.att{flex-direction:column;align-items:stretch}.att-ic{align-self:flex-start}}
+/* التحضير في العمود الجانبي بنفس شكل "التصفير القادم" */
+.board-side{position:static}
+.board-side .att{flex-direction:column;align-items:stretch;gap:0;margin:0;padding:16px;grid-column:1/-1}
+.board-side .att-ic{display:none}
+.board-side .att-title{font-size:18px;text-align:center}
+.board-side .att-sub{text-align:center;font-size:12px}
+.board-side .att-list{grid-template-columns:1fr 1fr}
+.board-side .att-list button{font-size:13px;padding:8px}
 @media (prefers-reduced-motion:reduce){.att-pill i{animation:none!important}}
 </style>
 <script>
